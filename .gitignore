@@ -7,9 +7,8 @@ __pycache__/
 .main_state.json
 cache_hf/
 
-# SpecMine (download it from Zenodo; see README) and the corpus rebuilt by main.py (too large for GitHub)
+# SpecMine (download it from Zenodo; see README) and the intermediate funnel, rebuilt by main.py (too large for GitHub)
 specmine-zenodo/
-01_funnel/data/funnel.parquet
 01_funnel/data/by_group/
 
 # editors and system files

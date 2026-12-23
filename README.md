@@ -58,7 +58,7 @@ battery gets low), run the same command again and it continues. `--from STAGE` r
 | # | Stage | Script | What it produces |
 |---|---|---|---|
 | 1 | `funnel-groups` | `01_funnel/src/funnel_main.py` | one corpus per tool and file type, English documents only (546,001) |
-| 2 | `funnel` | `01_funnel/src/funnel_copies.py` | `01_funnel/data/funnel.parquet`: the final corpus, 544,004 documents |
+| 2 | `funnel` | `01_funnel/src/funnel_copies.py` | `01_funnel/data/funnel/`: the final corpus, 544,004 documents, in 15 Parquet files |
 | 3 | `consensus` | `02_auto_labeling/src/consensus.py` | final label of each sampled document from the stored LLM answers |
 | 4 | `dictionary` | `03_strategies/dic/src/analyzer.py`, `dic_evaluate.py` | dictionary unit tests and DIC measures on the training set |
 | 5 | `pairs-train` | `03_strategies/dic_bert/src/pairs_train.py` | pairs that DIC proposes in the training documents |
@@ -84,7 +84,7 @@ Each stage has a `src/` folder (scripts) and a `data/` folder (what it reads or 
 main.py
 01_funnel/            SpecMine -> Selected Corpus
   src/                funnel_main.py, funnel_copies.py, mixed_language.py, config.py
-  data/               funnel.parquet (final corpus), funnel.csv (Table I), by_group/ (intermediate)
+  data/               funnel/ (final corpus, Parquet parts), funnel.csv (Table I), by_group/ (intermediate)
 02_auto_labeling/     labels of the sample
   src/                extract_texts.py, label_llm.py, consensus.py, config.py
   data/               prompt.txt, prompt_en.txt, sample.csv, consensus_pairs.csv, labels_*.csv, sample_composition.csv
@@ -102,7 +102,7 @@ main.py
 
 | File | Content |
 |---|---|
-| `01_funnel/data/funnel.parquet` | the corpus: one row per document, column `tipo` = tool and file type (`openspec/design.md`, `speckit/spec.md`...), one block of rows per type in a fixed order |
+| `01_funnel/data/funnel/part_*.parquet` | the corpus: one row per document, column `tipo` = tool and file type (`openspec/design.md`, `speckit/spec.md`...), one block of rows per type in a fixed order. It is split into 15 files of less than 100 MB each (the GitHub limit); read them together, for example `pd.read_parquet("01_funnel/data/funnel")` |
 | `01_funnel/data/funnel.csv` | documents and repositories left after each filter of the funnel |
 | `02_auto_labeling/data/prompt.txt` | the instructions given to the LLM judges. **This is the prompt that was actually used.** See "The prompt" below |
 | `02_auto_labeling/data/prompt_en.txt` | the translated version of `prompt.txt`, for readers. **It was not sent to any model** |
@@ -208,7 +208,7 @@ should match the paper approximately, not byte by byte.
 - SpecMine is distributed under CC BY 4.0, and each mined repository keeps its own license. Report results only in aggregate and do not try to
   identify authors.
 - The data files of this package (`sample.csv`, the LLM answers, the pair files and others) contain repository names, file paths and short
-  excerpts of the documents, as in SpecMine. They are not pseudonymized. The full text of the corpus is not included: `01_funnel/data/funnel.parquet`
-  is rebuilt by `main.py` from SpecMine.
+  excerpts of the documents, as in SpecMine. They are not pseudonymized. The corpus in `01_funnel/data/funnel/` has the full text of the 544,004
+  documents, taken from SpecMine (CC BY 4.0; each repository keeps its own license). Only the intermediate `01_funnel/data/by_group/` is not included, and `main.py` rebuilds it.
 - The documents were sent to third-party LLMs to be labeled (see above).
 - Code: MIT (`LICENSE`). Labels, scores, dictionary and model weights: CC BY 4.0 (`LICENSE-DATA`). ModernBERT-base (not included): Apache 2.0.

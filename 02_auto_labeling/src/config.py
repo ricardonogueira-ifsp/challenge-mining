@@ -16,7 +16,7 @@ SPECMINE_DADOS = SPECMINE / "data"
 # saidas da etapa 1 (o corpus em parquet fica fora do git)
 # corpus final: sem copias identicas nem quase-identicas entre grupos (01_funnel/src/funnel_copies.py)
 FUNIL = Path(os.environ.get("FUNIL_DIR", REPO / "01_funnel" / "data"))
-FUNIL_ARQ = FUNIL / "funnel.parquet"        # corpus final: UM arquivo, coluna `tipo` = grupo (spec.md de cada ferramenta e design, proposal, tasks)
+FUNIL_PARTES = FUNIL / "funnel"        # corpus final: pasta com partes part_000.parquet, part_001.parquet... (cada uma abaixo de 100 MB, o limite do GitHub); coluna `tipo` = grupo
 # saida intermediaria do funil por grupo (01_funnel/src/funnel_main.py), antes de remover as copias entre grupos
 FUNIL_GRUPO = REPO / "01_funnel" / "data" / "by_group"
 
@@ -66,24 +66,29 @@ DADOS_AVALIACAO = REPO / "etapa6_avaliacao" / "resultados" / "dados"
 
 
 def corpus(nome):
-    """Caminho do corpus final (um unico arquivo). Para ler so um grupo, use `lotes` ou filtre a coluna `tipo` (nome = um dos TIPOS)."""
-    return FUNIL_ARQ
+    """Padrao dos arquivos do corpus final (todas as partes). O duckdb le o padrao como um unico corpus; filtre pela coluna `tipo`."""
+    return FUNIL_PARTES / "part_*.parquet"
 
 
 def lotes(nome, tamanho, colunas):
-    """Lotes (pyarrow RecordBatch) do grupo `nome` (ex.: 'openspec/design.md') do corpus final, na ordem do funil. Cada grupo ocupa
-    grupos de linhas proprios do arquivo (funnel_copies.py), entao so eles sao lidos."""
+    """Lotes (pyarrow RecordBatch) do grupo `nome` (ex.: 'openspec/design.md') do corpus final, na ordem do funil. As partes sao lidas em ordem de
+    nome e cada grupo ocupa grupos de linhas proprios (funnel_copies.py), entao so eles sao lidos. Cada parte termina em limite de grupo de linhas,
+    e os grupos tem 5.000 linhas (multiplo dos tamanhos de lote usados), entao os lotes sao os mesmos de um arquivo unico."""
     import pyarrow.parquet as pq
-    pf = pq.ParquetFile(FUNIL_ARQ)
-    j = pf.schema_arrow.names.index("tipo")
-    quais = []
-    for i in range(pf.num_row_groups):
-        est = pf.metadata.row_group(i).column(j).statistics
-        if est.min == nome:
-            assert est.max == nome, "grupo de linhas com mais de um tipo"
-            quais.append(i)
-    assert quais, f"grupo {nome!r} nao esta no corpus"
-    return pf.iter_batches(batch_size=tamanho, columns=colunas, row_groups=quais)
+    achou = False
+    for arq in sorted(FUNIL_PARTES.glob("part_*.parquet")):
+        pf = pq.ParquetFile(arq)
+        j = pf.schema_arrow.names.index("tipo")
+        quais = []
+        for i in range(pf.num_row_groups):
+            est = pf.metadata.row_group(i).column(j).statistics
+            if est.min == nome:
+                assert est.max == nome, "grupo de linhas com mais de um tipo"
+                quais.append(i)
+        if quais:
+            achou = True
+            yield from pf.iter_batches(batch_size=tamanho, columns=colunas, row_groups=quais)
+    assert achou, f"grupo {nome!r} nao esta no corpus"
 
 
 def resultados(etapa):
