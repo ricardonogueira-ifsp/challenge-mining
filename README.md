@@ -1,8 +1,8 @@
-# Replication package: GoF design patterns in specifications written for coding agents
+# Replication Package of Mining Design Patterns from Software Specifications: An Empirical Analysis of SpecMine
 
 Code, dictionary, labels, trained model weights and result tables of a study that asks how the 23 Gang of Four (GoF) design patterns are
 explicitly mentioned in the specification documents of spec-driven development (SDD). The study analyses 544,004 English documents from
-58,655 repositories of **SpecMine v1.0** (Zenodo, DOI [10.5281/zenodo.22102779](https://doi.org/10.5281/zenodo.22102779)) with three strategies:
+58,655 repositories of **SpecMine v1.0, the July 2026 snapshot** (Zenodo, DOI [10.5281/zenodo.22102779](https://doi.org/10.5281/zenodo.22102779)) with three strategies:
 
 | Name | Strategy |
 |---|---|
@@ -25,7 +25,7 @@ python main.py all --train                        # also train the adapters that
 
 ### Point to SpecMine
 
-The first stage reads **SpecMine v1.0**, which is not part of this repository. Download it from Zenodo
+The first stage reads **SpecMine v1.0 (the July 2026 snapshot)**, which is not part of this repository. Download it from Zenodo
 ([10.5281/zenodo.22102779](https://doi.org/10.5281/zenodo.22102779), about 5 GB) and unzip it. The program needs, inside the folder,
 `specs.jsonl.gz` and the Parquet tables `data/spec_files.parquet`, `data/spec_content_features.parquet` and
 `data/openspec_artifact_files.parquet`. Tell the program where the folder is, in one of two ways:
@@ -41,6 +41,14 @@ $env:SPECMINE_DIR = "C:\path\to\specmine-zenodo"       # Windows PowerShell
 If the folder is not found, `main.py` stops before doing any work with: `SpecMine not found in ...: set SPECMINE_DIR`.
 Only stage 1 (`funnel-groups`) reads SpecMine. If you start from a later stage with `--from`, the folder is not needed, but the later
 stages need the files that the earlier ones produce (the corpus in `01_funnel/data/`).
+
+**Dataset version and citation.** This package was built and tested on **SpecMine v1.0, the July 2026 snapshot** (data collected until 3 July 2026),
+archived on Zenodo with the DOI `10.5281/zenodo.22102779`. Later snapshots of SpecMine will be published as new Zenodo records, each with its own DOI,
+so the results of this package refer to that fixed version only. The dataset is described in:
+
+> S. Agarwal, A. Singhal, T. Breaux and B. Vasilescu, "SpecMine: A Large-Scale Corpus of Spec-Driven Development Artifacts", in *Proceedings of the
+> 24th International Conference on Mining Software Repositories (MSR '27)*, 2027. arXiv:[2608.25202](https://arxiv.org/abs/2608.25202),
+> DOI [10.48550/arXiv.2608.25202](https://doi.org/10.48550/arXiv.2608.25202).
 
 ### Stages
 
@@ -96,7 +104,8 @@ main.py
 |---|---|
 | `01_funnel/data/funnel.parquet` | the corpus: one row per document, column `tipo` = tool and file type (`openspec/design.md`, `speckit/spec.md`...), one block of rows per type in a fixed order |
 | `01_funnel/data/funnel.csv` | documents and repositories left after each filter of the funnel |
-| `02_auto_labeling/data/prompt_pt.txt` | the instructions given to the LLM judges. **This Portuguese text is the prompt that was actually used.** `prompt_en.txt` is an English translation for readers and was not sent to any model |
+| `02_auto_labeling/data/prompt_pt.txt` | the instructions given to the LLM judges. **This Portuguese text is the prompt that was actually used.** See "The prompt: Portuguese and English" below |
+| `02_auto_labeling/data/prompt_en.txt` | an English translation of the prompt, for readers. **It was not sent to any model** |
 | `02_auto_labeling/data/sample.csv` | the 10,000 sampled documents: tool, sampling weight, train or test (7,481 and 2,519, no repository in both), labels of each judge and the final label |
 | `02_auto_labeling/data/labels_muse.csv`, `labels_deepseek.csv`, `labels_claude.csv` | the answer of each LLM judge, one row per document: Muse Ember and DeepSeek V4 Flash answered all 10,000 documents, and Claude Sonnet 5.5 only the 505 on which they disagreed |
 | `02_auto_labeling/data/consensus_pairs.csv` | final label per (document, pattern): the reference of every evaluation |
@@ -118,6 +127,56 @@ decided the disagreements. Cohen's kappa between the two judges is 0.91 for ment
 document and pattern: 230,000 decisions). **No label was checked
 by a human.** All quality figures are agreement with the LLM labels, and kappa measures the agreement between the judges, not their correctness.
 
+### The prompt: Portuguese and English
+
+The instructions given to the LLM judges exist in two files, and they have different roles:
+
+| File | Language | Role |
+|---|---|---|
+| `02_auto_labeling/data/prompt_pt.txt` | Brazilian Portuguese | **The prompt that was actually sent to the three models.** All labels of this package were produced with it, and `label_llm.py` reads it. |
+| `02_auto_labeling/data/prompt_en.txt` | English | A translation made afterwards, **for readers who do not read Portuguese. It was never sent to any model**, so it did not produce any label. |
+
+The two texts have the same content: the same 23 patterns with the aliases of the GoF book, the same rules for what counts as a mention (text only,
+never code identifiers) and the same rules for the use of each pattern (`adota`, `exclui` or `neutro`, that is, adopts, excludes or neutral). The
+translation keeps the answer format untouched: the JSON keys (`rotulo`, `padroes`, `uso`...) and values (`sim`, `nao`, `duvida`, `adota`, `exclui`, `neutro`)
+stay in Portuguese, because that is the format the models returned and the one `consensus.py` reads.
+
+Two cautions. First, the labels are a result of the Portuguese wording: a model given the English translation could label some documents
+differently, and this was **not tested**. Second, to label with the English text you would have to change the file name in `label_llm.py`
+(`arquivo_instrucoes`) and check the labels again.
+
+#### Legend of the answers and label columns
+
+The files of the judges (`labels_muse.csv`, `labels_deepseek.csv`, `labels_claude.csv`) have one row per document, with these columns. The names
+stay in Portuguese because the code reads them; the text fields (`trecho`, `justificativa`) are kept as the model wrote them.
+
+| Column | Meaning |
+|---|---|
+| `id` | identifier of the document in `sample.csv` |
+| `rotulo` | the label: `sim` (yes, the document mentions a GoF pattern in text), `nao` (no) or `duvida` (doubt) |
+| `padrao_citado` | the main pattern cited (empty when `nao`) |
+| `trecho` | short literal quotation (up to 200 characters) from the document that supports the label |
+| `padroes` | JSON list of all the distinct patterns mentioned; each item has `padrao` (name), `uso` (use) and `trecho` (quotation) |
+| `justificativa` | one-sentence justification of the model |
+| `modelo_resposta`, `custo_usd`, `erro` | model that answered, cost of the call in US dollars, and the error message (empty when the call worked) |
+
+The use of a pattern (`uso`) is `adota` (adopts: the project uses, keeps or follows it), `exclui` (excludes: the document rejects, forbids, removes or
+replaces it) or `neutro` (neutral: it is only cited, without a decision about the project).
+
+Columns of `sample.csv` and `consensus_pairs.csv`:
+
+| Column | Meaning |
+|---|---|
+| `y_muse`, `y_deepseek`, `y_claude`, `y_consenso` | mention label of each judge and the final one (1 = mentions a pattern, 0 = does not; empty = that judge did not answer the document) |
+| `uso_muse`, `uso_deepseek`, `uso_claude`, `uso_consenso` | use of the document in each case (`adota` > `exclui` > `neutro` when it has several patterns; empty when there is no mention) |
+| `conjunto` | `treino` (train) or `teste` (test) |
+| `peso`, `N_populacao` | sampling weight of the document and the size of the population of its group |
+| `estrato` | `candidato` (the broad filter found a candidate mention) or `resto` (the rest) |
+| `ferramenta`, `tipo` | tool and file type of the document (for example `openspec/design.md`) |
+| `padrao`, `uso`, `juizes` (in `consensus_pairs.csv`) | pattern, final use, and how many judges listed the pattern in that document |
+
+The final label (`y_consenso`) is the majority of Muse and DeepSeek; when they disagree on the mention or on the use, Claude decides.
+
 ## Reproducing the paper
 
 | Paper | Produced by | File |
@@ -136,7 +195,7 @@ should match the paper approximately, not byte by byte.
 
 - **Software:** Python 3.12 and the packages of `requirements.txt` (torch with CUDA, transformers, peft, scikit-learn, pandas, pyarrow, duckdb,
   pyyaml, matplotlib, lingua-language-detector), with the versions used in the study.
-- **Data:** SpecMine v1.0 (about 5 GB, of which `specs.jsonl.gz` is 1 GB), set in `SPECMINE_DIR`. ModernBERT-base is downloaded from Hugging Face at a
+- **Data:** SpecMine v1.0, the July 2026 snapshot (about 5 GB, of which `specs.jsonl.gz` is 1 GB), set in `SPECMINE_DIR`. ModernBERT-base is downloaded from Hugging Face at a
   pinned revision (`03_strategies/common/config.py`).
 - **Disk:** about 3.5 GB with the funnel (the intermediate `01_funnel/data/by_group/` alone is 2.5 GB and can be deleted afterwards).
 - **Hardware used:** Intel Core i5-13420H, 31.7 GB of RAM, NVIDIA RTX 3050 with 6 GB, Windows 11. A GPU with 6 GB is enough for stages 7 and 9.
