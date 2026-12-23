@@ -1,7 +1,7 @@
 """Etapa 2, passo 3 - rotulagem por LLM (opcional e PAGA): rotula os documentos de resultados/dados/entrada_rotulagem.jsonl
 com um modelo da OpenRouter. Rode uma vez por juiz (muse e deepseek).
 
-O modelo recebe so as instrucoes (data/prompt_pt.txt, em portugues; data/prompt_en.txt e so uma traducao) e o texto do documento. Resposta: sim, nao ou duvida.
+O modelo recebe so as instrucoes (data/prompt.txt; data/prompt_en.txt e a versao traduzida) e o texto do documento. Resposta: sim, nao ou duvida.
 ATENCAO: o texto dos documentos e enviado a um servico de terceiros. Custo de referencia: ~US$ 0,0004 por documento e por modelo.
 A chave vem da variavel de ambiente OPENROUTER_API_KEY e nunca e gravada. Saida: resultados/dados/labels_<apelido>.csv.
 Se parar no meio, rode de novo: os documentos ja rotulados sem erro sao pulados.
@@ -111,7 +111,7 @@ def main():
         sys.exit("--desempate vai junto com --apelido claude (e nao existe no piloto)")
     sufixo = "_piloto" if a.piloto else ("_desempate" if a.desempate else "")
     entrada = config.DADOS_ROTULAGEM / f"entrada_rotulagem{sufixo}.jsonl"
-    arquivo_instrucoes, pasta_saida = "prompt_pt.txt", config.DADOS_ROTULAGEM
+    arquivo_instrucoes, pasta_saida = "prompt.txt", config.DADOS_ROTULAGEM
     nome_saida = f"labels_{a.apelido}{'_piloto' if a.piloto else ''}.csv"
     if not entrada.exists():
         sys.exit(f"falta {entrada.name}: rode antes o passo que a gera (extract_texts.py)")

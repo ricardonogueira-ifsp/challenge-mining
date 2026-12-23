@@ -87,7 +87,7 @@ main.py
   data/               funnel.parquet (final corpus), funnel.csv (Table I), by_group/ (intermediate)
 02_auto_labeling/     labels of the sample
   src/                extract_texts.py, label_llm.py, consensus.py, config.py
-  data/               prompt_pt.txt, prompt_en.txt, sample.csv, consensus_pairs.csv, labels_*.csv, sample_composition.csv
+  data/               prompt.txt, prompt_en.txt, sample.csv, consensus_pairs.csv, labels_*.csv, sample_composition.csv
 03_strategies/        the three strategies
   common/             config.py, common.py, targets.py, model_input.py, lora.py, corpus_batches.py
   dic/                src/ analyzer.py, text_window.py, dic_apply.py, dic_evaluate.py   data/ dictionary*.yaml, hashes, folds
@@ -104,8 +104,8 @@ main.py
 |---|---|
 | `01_funnel/data/funnel.parquet` | the corpus: one row per document, column `tipo` = tool and file type (`openspec/design.md`, `speckit/spec.md`...), one block of rows per type in a fixed order |
 | `01_funnel/data/funnel.csv` | documents and repositories left after each filter of the funnel |
-| `02_auto_labeling/data/prompt_pt.txt` | the instructions given to the LLM judges. **This Portuguese text is the prompt that was actually used.** See "The prompt: Portuguese and English" below |
-| `02_auto_labeling/data/prompt_en.txt` | an English translation of the prompt, for readers. **It was not sent to any model** |
+| `02_auto_labeling/data/prompt.txt` | the instructions given to the LLM judges. **This is the prompt that was actually used.** See "The prompt" below |
+| `02_auto_labeling/data/prompt_en.txt` | the translated version of `prompt.txt`, for readers. **It was not sent to any model** |
 | `02_auto_labeling/data/sample.csv` | the 10,000 sampled documents: tool, sampling weight, train or test (7,481 and 2,519, no repository in both), labels of each judge and the final label |
 | `02_auto_labeling/data/labels_muse.csv`, `labels_deepseek.csv`, `labels_claude.csv` | the answer of each LLM judge, one row per document: Muse Ember and DeepSeek V4 Flash answered all 10,000 documents, and Claude Sonnet 5.5 only the 505 on which they disagreed |
 | `02_auto_labeling/data/consensus_pairs.csv` | final label per (document, pattern): the reference of every evaluation |
@@ -116,39 +116,39 @@ main.py
 | `04_evaluation/corpus/data/corpus_by_tool_specmd.csv` | **Table IV**: the same, by tool (`spec.md`) |
 | `04_evaluation/corpus/data/corpus_by_pattern.csv` | **Table V**: documents by pattern |
 
-Code comments, variable names, column names of the data files and the labeling prompt are in Portuguese; file names are in English. Glossary: *mencao* mention; *teste / treino*
+Glossary of the terms used in variable names and in the column names of the data files: *mencao* mention; *teste / treino*
 test / train; *dobra* fold; *nota* score; *limiar* threshold; *padrao* pattern; *rotulo* label; *amostra* sample; *peso* sampling weight;
 *funil* funnel; *dicionario* dictionary; *pares* pairs; *tipo* tool and file type.
 
 ## Labels and what they measure
 
-Two LLMs (Meta Muse Ember and DeepSeek V4 Flash) labeled each of the 10,000 documents with the same prompt (`02_auto_labeling/data/prompt_pt.txt`, in Portuguese), and a third model (Claude Sonnet 5.5)
+Two LLMs (Meta Muse Ember and DeepSeek V4 Flash) labeled each of the 10,000 documents with the same prompt (`02_auto_labeling/data/prompt.txt`), and a third model (Claude Sonnet 5.5)
 decided the disagreements. Cohen's kappa between the two judges is 0.91 for mention (one yes or no decision per document) and 0.92 for pattern identification (one decision per
 document and pattern: 230,000 decisions). **No label was checked
 by a human.** All quality figures are agreement with the LLM labels, and kappa measures the agreement between the judges, not their correctness.
 
-### The prompt: Portuguese and English
+### The prompt
 
-The instructions given to the LLM judges exist in two files, and they have different roles:
+The instructions given to the LLM judges exist in two files:
 
-| File | Language | Role |
-|---|---|---|
-| `02_auto_labeling/data/prompt_pt.txt` | Brazilian Portuguese | **The prompt that was actually sent to the three models.** All labels of this package were produced with it, and `label_llm.py` reads it. |
-| `02_auto_labeling/data/prompt_en.txt` | English | A translation made afterwards, **for readers who do not read Portuguese. It was never sent to any model**, so it did not produce any label. |
+| File | Role |
+|---|---|
+| `02_auto_labeling/data/prompt.txt` | **The prompt that was actually used.** It was sent to the three models, all labels of this package were produced with it, and `label_llm.py` reads it. |
+| `02_auto_labeling/data/prompt_en.txt` | The translated version of `prompt.txt`, for readers. **It was never sent to any model**, so it did not produce any label. |
 
 The two texts have the same content: the same 23 patterns with the aliases of the GoF book, the same rules for what counts as a mention (text only,
 never code identifiers) and the same rules for the use of each pattern (`adota`, `exclui` or `neutro`, that is, adopts, excludes or neutral). The
 translation keeps the answer format untouched: the JSON keys (`rotulo`, `padroes`, `uso`...) and values (`sim`, `nao`, `duvida`, `adota`, `exclui`, `neutro`)
-stay in Portuguese, because that is the format the models returned and the one `consensus.py` reads.
+are the same as in `prompt.txt`, because that is the format the models returned and the one `consensus.py` reads.
 
-Two cautions. First, the labels are a result of the Portuguese wording: a model given the English translation could label some documents
-differently, and this was **not tested**. Second, to label with the English text you would have to change the file name in `label_llm.py`
+Two cautions. First, the labels are a result of the wording of `prompt.txt`: a model given the translated version could label some documents
+differently, and this was **not tested**. Second, to label with `prompt_en.txt` you would have to change the file name in `label_llm.py`
 (`arquivo_instrucoes`) and check the labels again.
 
 #### Legend of the answers and label columns
 
 The files of the judges (`labels_muse.csv`, `labels_deepseek.csv`, `labels_claude.csv`) have one row per document, with these columns. The names
-stay in Portuguese because the code reads them; the text fields (`trecho`, `justificativa`) are kept as the model wrote them.
+are kept as they are because the code reads them; the text fields (`trecho`, `justificativa`) are kept as the model wrote them.
 
 | Column | Meaning |
 |---|---|
