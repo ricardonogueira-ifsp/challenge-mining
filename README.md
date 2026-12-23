@@ -203,15 +203,6 @@ should match the paper approximately, not byte by byte.
   about 6 minutes together, stage 7 about 10 minutes, stage 8 about 12 minutes, stage 9 about 2 minutes, stage 10 under a minute. Training the adapters from scratch (`--train`) takes days of GPU time
   and is not needed, because the weights are included.
 
-## Limitations
-
-- The labels come from LLMs and were not checked by a human.
-- The test set was evaluated with frozen models and thresholds. The test results were seen before this package was assembled, so they were
-  not used to choose anything in it.
-- A document mentions a pattern when its name appears in an explicit form. The study does not say whether the patterns are used in the code
-  that the agents generated.
-- The data cover the early use of agents (almost all from 2026) and repositories with few stars.
-
 ## Privacy, data and licenses
 
 - SpecMine is distributed under CC BY 4.0, and each mined repository keeps its own license. Report results only in aggregate and do not try to
