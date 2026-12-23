@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite it as below."
+title: "Replication package: GoF design patterns in specifications written for coding agents"
+authors:
+  - name: "ANONYMOUS (double-blind review; to be filled in the final version)"
+version: "1.0.0"
+license: MIT
+repository-code: "ANONYMOUS"
+references:
+  - type: dataset
+    title: "SpecMine v1.0"
+    doi: "10.5281/zenodo.22102779"

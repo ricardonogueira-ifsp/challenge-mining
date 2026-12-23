@@ -1,0 +1,7 @@
+medida,base,abordagem,n,positivos,marcados,precisao,revocacao,f1,f1_ic_inf,f1_ic_sup,precisao_pond,revocacao_pond,f1_pond
+mencao_documento,documentos do teste,DIC,2519,600,845,0.6935,0.9767,0.8111,0.7834,0.8352,0.5699,0.9775,0.72
+mencao_documento,documentos do teste,BERT,2519,600,638,0.8307,0.8833,0.8562,0.8332,0.8784,0.648,0.891,0.7503
+mencao_documento,documentos do teste,DIC+BERT,2519,600,625,0.8704,0.9067,0.8882,0.8676,0.9081,0.7671,0.9129,0.8337
+mencao_par,documentos x 23,DIC,57937,660,917,0.6663,0.9258,0.7749,0.747,0.8013,0.5587,0.8971,0.6886
+mencao_par,documentos x 23,BERT,57937,660,627,0.8262,0.7848,0.805,0.7766,0.8318,0.6116,0.7625,0.6788
+mencao_par,documentos x 23,DIC+BERT,57937,660,672,0.8438,0.8591,0.8514,0.8254,0.8754,0.7523,0.8384,0.793

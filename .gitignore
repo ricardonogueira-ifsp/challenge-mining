@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# progress of main.py and local caches
+.main_state.json
+cache_hf/
+
+# SpecMine (download it from Zenodo; see README) and the corpus rebuilt by main.py (too large for GitHub)
+specmine-zenodo/
+01_funnel/data/funnel.parquet
+01_funnel/data/by_group/
+
+# editors and system files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# run markers written by main.py stages
+DONE_*

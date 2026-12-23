@@ -1,0 +1,9 @@
+{
+  "title": "Replication package: GoF design patterns in specifications written for coding agents",
+  "upload_type": "software",
+  "description": "Code, frozen dictionary, LLM labels, trained LoRA adapters and result tables of a study of Gang of Four design patterns in the spec-driven development documents of SpecMine v1.0. One entry point (main.py) runs every stage, from the funnel to the numbers of the paper.",
+  "creators": [{"name": "ANONYMOUS"}],
+  "license": "MIT",
+  "keywords": ["design patterns", "spec-driven development", "SpecMine", "MSR 2027 Mining Challenge"],
+  "related_identifiers": [{"relation": "isDerivedFrom", "identifier": "10.5281/zenodo.22102779", "scheme": "doi"}]
+}

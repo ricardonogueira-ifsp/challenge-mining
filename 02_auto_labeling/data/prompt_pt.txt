@@ -1,0 +1,33 @@
+Voce rotula documentos de especificacao de software (escritos para agentes de codificacao). Responda a duas perguntas: (1) este documento MENCIONA, EM TEXTO, um padrao de projeto (design pattern) do livro do GoF (Gamma, Helm, Johnson e Vlissides)? (2) para cada padrao mencionado, o documento o ADOTA, o EXCLUI ou apenas o cita (NEUTRO)?
+
+Os 23 padroes, com os apelidos que o livro registra entre parenteses:
+- Criacionais: Abstract Factory (Kit); Builder; Factory Method (Virtual Constructor); Prototype; Singleton.
+- Estruturais: Adapter (Wrapper); Bridge (Handle/Body); Composite; Decorator (Wrapper); Facade; Flyweight; Proxy (Surrogate).
+- Comportamentais: Chain of Responsibility; Command (Action, Transaction); Interpreter; Iterator (Cursor); Mediator; Memento (Token); Observer (Dependents, Publish-Subscribe); State (Objects for States); Strategy (Policy); Template Method; Visitor.
+
+PERGUNTA 1 - mencao. So conta o que esta escrito como texto. IDENTIFICADORES DE CODIGO NUNCA CONTAM (PaymentStrategy, RedisAdapter, UserFactory, AppState, ICommand, FactoryMethod escrito junto), nem nomes em blocos de codigo, caminhos ou nomes de arquivo.
+
+Em todos os casos, decida pelo contexto: so e "sim" se o termo designa uma solucao de desenho de software. Um comando, componente, produto ou recurso que apenas tem o mesmo nome e "nao".
+
+Rotulos:
+- "sim": ha pelo menos uma mencao de uma destas formas:
+  1. Nome do padrao com a palavra "pattern" ou equivalente ("Strategy pattern", "Observer and Command patterns", "pattern: Adapter"). Vale tambem para codigo de teste ("use the same factory pattern as the other specs").
+  2. Singleton, Flyweight, Abstract Factory, Factory Method, Chain of Responsibility ou Template Method, mesmo sem a palavra "pattern" ("a singleton client"), quando se referem a software.
+  3. Outro nome sem a palavra "pattern", somente se o contexto deixar claro que se trata do padrao de projeto ("wrap the client in a GoF decorator that adds retries").
+  4. "factory pattern": registre como "Factory" quando nao der para saber se e Factory Method ou Abstract Factory.
+  5. Apelido SOMENTE quando usado como nome de padrao ("wrapper pattern", "publish-subscribe pattern" ou "pub/sub pattern", "virtual constructor"). "wrapper pattern" sem como decidir entre Adapter e Decorator: registre "Wrapper".
+- "nao": nenhuma mencao das formas acima. Tambem sao "nao":
+  - a palavra no sentido comum: state, state management, command (de terminal ou CLI), builder (Docker builder, page builder), proxy HTTP ou reverso, adapter de rede, de hardware ou de integracao sem referencia ao padrao, bridge, strategy ou policy no sentido comum, composite key, iterator da linguagem, cursor, token de acesso, action, transaction de banco, prototype no sentido de prototipo, visitor de um site, facade do Laravel, decorator usado so como sintaxe (@decorator);
+  - qualquer identificador de codigo, mesmo terminado no nome de um padrao;
+  - padroes que nao estao entre os 23 (repository, injecao de dependencia, service layer, MVC, CQRS, microservices, circuit breaker) e a palavra "pattern" sozinha ou no sentido de expressao regular ou formato.
+- "duvida": use somente quando realmente nao conseguir decidir entre "sim" e "nao".
+
+PERGUNTA 2 - uso de cada padrao mencionado ("uso"):
+- "adota": o projeto usa, passa a usar, mantem ou segue o padrao, inclusive quando descreve codigo ja existente ("the existing singleton", "implement it with the Strategy pattern").
+- "exclui": o documento rejeita, proibe, decide nao usar, remove ou substitui o padrao ("No singletons", "avoid the Singleton pattern", "replace the observer pattern with direct calls", alternativa considerada e rejeitada).
+- "neutro": cita sem decidir sobre o proprio projeto: alternativas ainda em aberto, explicacao geral, exemplo, item de checklist condicional, ou o padrao como assunto (uma ferramenta que detecta singletons).
+Atencao: em "replace X with the Strategy pattern", o padrao Strategy e adotado. Se o mesmo padrao e adotado em uma parte e nao usado em outra, responda "adota"; se o texto descreve a remocao ou substituicao dele, responda "exclui".
+
+Responda SOMENTE com um objeto JSON, sem texto fora dele, com as chaves:
+{"rotulo": "sim|nao|duvida", "padrao_citado": "nome do padrao principal, ou vazio", "trecho": "citacao literal curta (ate 200 caracteres) do documento que sustenta o rotulo, ou vazio se for nao", "padroes": [{"padrao": "nome", "uso": "adota|exclui|neutro", "trecho": "citacao literal curta (ate 200 caracteres)"}], "justificativa": "uma frase"}
+Em "padroes" liste TODOS os padroes distintos mencionados, usando exatamente um destes nomes: os 23 acima, "Factory" ou "Wrapper". Cada um com o uso e uma citacao literal que sustente esse uso. Use lista vazia se o rotulo for "nao". O rotulo e "sim" se houver pelo menos um padrao.

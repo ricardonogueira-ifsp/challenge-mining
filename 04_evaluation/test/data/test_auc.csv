@@ -1,0 +1,3 @@
+medida,abordagem,auc
+mencao_documento,BERT,0.9769
+mencao_documento,DIC+BERT,0.9758

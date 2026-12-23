@@ -1,0 +1,907 @@
+descricao: 'Dicionario UNIFORME dos 23 padroes de projeto do GoF (fase 33), gerado de dicionario_gof_fase31_original.yaml por 00_gerar_dicionario.py. So texto. Mesmos tipos de regra para todo padrao: nomes
+  completos (_pattern, _rotulo, _nome nos padroes de nome distintivo), _apelido (so onde o livro tem apelido) e _janela (nome de 1 palavra a ate 3 palavras de ''pattern''). Sem peso, sem ignorar por padrao.
+  Exclusao unica e global, so com a linha e o titulo da secao.'
+metadata:
+  version: fase33-v1.0-gerado
+  exclusion_rule: par documento-padrao e exclui quando mais da metade das mencoes e exclusao; regra ajustada so nas dobras 0 a 2 do treino
+  language: en
+  references:
+  - Gamma et al. (1994), Design Patterns
+  - https://refactoring.guru/
+janela_n: 3
+palavras_de_padrao:
+- pattern
+- patterns
+- gof
+placeholders:
+  LISTA: (?:(?:\s*(?:,\s*(?:and|or)\s|,|/|&|\+)\s*|\s+(?:and|or)\s+)(?:the\s+)?(?:{NOMES}))*
+  ANTES: (?:(?:{NOMES})\s*(?:,|and|or|&|/)\s*(?:the\s+)?)*
+  PAT: '[ -]+(?:design[ -]+)?patterns?\b(?![ -]*(?:match|syntax|string))'
+  NOMES: abstract[ -]factor(?:y|ies)|builders?|factory[ -]methods?|prototypes?|singletons?|adapters?|bridges?|composites?|decorators?|fa[cç]ades?|flyweights?|prox(?:y|ies)|wrappers?|chain[ -]of[ -]responsibilit(?:y|ies)|commands?|interpreters?|iterators?|mediators?|mementos?|observers?|states?|strateg(?:y|ies)|template[
+    -]methods?|visitors?|factor(?:y|ies)
+  VIZINHO: (?:singletons?|factor(?:y|ies)|observers?|strateg(?:y|ies)|decorators?|fa[cç]ades?|adapters?|visitors?|mediators?|mementos?|flyweights?)
+prefiltro_nomes: pattern|singleton|flyweight|factor|responsib|template|virtual|gof|gang|fa[cç]ade
+regras_gerais:
+  exclusoes_linha: []
+padroes:
+  abstract_factory:
+    nome: Abstract Factory
+    familia_gof: criacional
+    nomes_completos:
+    - id: abstract_factory_pattern
+      regex:
+      - \babstract[ -]factor(?:y|ies){LISTA}{PAT}
+    - id: abstract_factory_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}abstract[ -]factor(?:y|ies)\b
+    - id: abstract_factory_nome
+      regex:
+      - \babstract[ -]factor(?:y|ies)\b
+    regras:
+    - id: abstract_factory_apelido
+      forca: forte
+      regex:
+      - \b(?:kit){PAT}
+      com_nome: \b(?:abstract[ -]factor(?:y|ies))\b
+    nome_regex:
+    - \b(?:abstract[ -]factor(?:y|ies))\b
+    - \b(?:kit)\b
+  builder:
+    nome: Builder
+    familia_gof: criacional
+    nomes_completos:
+    - id: builder_pattern
+      regex:
+      - \bbuilders?{LISTA}{PAT}
+    - id: builder_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}builders?\b
+    regras:
+    - id: builder_janela
+      forca: apoio
+      ancora:
+      - ^builders?$
+      contexto: \bpatterns?\b|\bgof\b
+    nome_regex:
+    - \b(?:builders?)\b
+  factory_method:
+    nome: Factory Method
+    familia_gof: criacional
+    nomes_completos:
+    - id: factory_method_pattern
+      regex:
+      - \bfactory[ -]methods?{LISTA}{PAT}
+    - id: factory_method_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}factory[ -]methods?\b
+    - id: factory_method_nome
+      regex:
+      - \bfactory[ -]methods?\b
+      - \bvirtual[ -]constructors?\b
+    regras: []
+    nome_regex:
+    - \b(?:factory[ -]methods?)\b
+    - \b(?:virtual[ -]constructors?)\b
+  prototype:
+    nome: Prototype
+    familia_gof: criacional
+    nomes_completos:
+    - id: prototype_pattern
+      regex:
+      - \bprototypes?{LISTA}{PAT}
+    - id: prototype_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}prototypes?\b
+    regras:
+    - id: prototype_janela
+      forca: apoio
+      ancora:
+      - ^prototypes?$
+      contexto: \bpatterns?\b|\bgof\b
+    nome_regex:
+    - \b(?:prototypes?)\b
+  singleton:
+    nome: Singleton
+    familia_gof: criacional
+    nomes_completos:
+    - id: singleton_pattern
+      regex:
+      - \bsingletons?{LISTA}{PAT}
+    - id: singleton_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}singletons?\b
+    - id: singleton_nome
+      regex:
+      - \bsingletons?\b
+    regras:
+    - id: singleton_janela
+      ancora:
+      - ^singletons?$
+      forca: apoio
+      contexto: \bpatterns?\b|\bgof\b
+    nome_regex:
+    - \b(?:singletons?)\b
+  adapter:
+    nome: Adapter
+    familia_gof: estrutural
+    nomes_completos:
+    - id: adapter_pattern
+      regex:
+      - \badapters?{LISTA}{PAT}
+    - id: adapter_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}adapters?\b
+    regras:
+    - id: adapter_janela
+      forca: apoio
+      ancora:
+      - ^adapters?$
+      contexto: \bpatterns?\b|\bgof\b
+    - id: adapter_apelido
+      forca: forte
+      regex:
+      - \b(?:wrappers?){PAT}
+      com_nome: \b(?:adapters?)\b
+    nome_regex:
+    - \b(?:adapters?)\b
+  bridge:
+    nome: Bridge
+    familia_gof: estrutural
+    nomes_completos:
+    - id: bridge_pattern
+      regex:
+      - \bbridges?{LISTA}{PAT}
+    - id: bridge_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}bridges?\b
+    regras:
+    - id: bridge_apelido
+      forca: forte
+      regex:
+      - \b(?:handle[ /-]body){PAT}
+      com_nome: \b(?:bridges?)\b
+    - id: bridge_janela
+      forca: apoio
+      ancora:
+      - ^bridges?$
+      contexto: \bpatterns?\b|\bgof\b
+    nome_regex:
+    - \b(?:bridges?)\b
+    - \b(?:handle[ /-]body)\b
+  composite:
+    nome: Composite
+    familia_gof: estrutural
+    nomes_completos:
+    - id: composite_pattern
+      regex:
+      - \bcomposites?{LISTA}{PAT}
+    - id: composite_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}composites?\b
+    regras:
+    - id: composite_janela
+      forca: apoio
+      ancora:
+      - ^composites?$
+      contexto: \bpatterns?\b|\bgof\b
+    nome_regex:
+    - \b(?:composites?)\b
+  decorator:
+    nome: Decorator
+    familia_gof: estrutural
+    nomes_completos:
+    - id: decorator_pattern
+      regex:
+      - \bdecorators?{LISTA}{PAT}
+    - id: decorator_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}decorators?\b
+    regras:
+    - id: decorator_janela
+      forca: apoio
+      ancora:
+      - ^decorators?$
+      contexto: \bpatterns?\b|\bgof\b
+    - id: decorator_apelido
+      forca: forte
+      regex:
+      - \b(?:wrappers?){PAT}
+      com_nome: \b(?:decorators?)\b
+    nome_regex:
+    - \b(?:decorators?)\b
+  facade:
+    nome: Facade
+    familia_gof: estrutural
+    nomes_completos:
+    - id: facade_pattern
+      regex:
+      - \bfa[cç]ades?{LISTA}{PAT}
+    - id: facade_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}fa[cç]ades?\b
+    - id: facade_nome
+      regex:
+      - \bfa[cç]ades?\b
+    regras:
+    - id: facade_janela
+      forca: apoio
+      ancora:
+      - ^fa[cç]ades?$
+      contexto: \bpatterns?\b|\bgof\b
+    nome_regex:
+    - \b(?:fa[cç]ades?)\b
+  flyweight:
+    nome: Flyweight
+    familia_gof: estrutural
+    nomes_completos:
+    - id: flyweight_pattern
+      regex:
+      - \bflyweights?{LISTA}{PAT}
+    - id: flyweight_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}flyweights?\b
+    - id: flyweight_nome
+      regex:
+      - \bflyweights?\b
+    regras:
+    - id: flyweight_janela
+      ancora:
+      - ^flyweights?$
+      forca: apoio
+      contexto: \bpatterns?\b|\bgof\b
+    nome_regex:
+    - \b(?:flyweights?)\b
+  proxy:
+    nome: Proxy
+    familia_gof: estrutural
+    nomes_completos:
+    - id: proxy_pattern
+      regex:
+      - \bprox(?:y|ies){LISTA}{PAT}
+    - id: proxy_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}prox(?:y|ies)\b
+    regras:
+    - id: proxy_apelido
+      forca: forte
+      regex:
+      - \b(?:surrogate){PAT}
+      com_nome: \b(?:prox(?:y|ies))\b
+    - id: proxy_janela
+      forca: apoio
+      ancora:
+      - ^prox(?:y|ies)$
+      contexto: \bpatterns?\b|\bgof\b
+    nome_regex:
+    - \b(?:prox(?:y|ies))\b
+    - \b(?:surrogate)\b
+  chain_of_responsibility:
+    nome: Chain of Responsibility
+    familia_gof: comportamental
+    nomes_completos:
+    - id: chain_of_responsibility_pattern
+      regex:
+      - \bchain[ -]of[ -]responsibilit(?:y|ies){LISTA}{PAT}
+    - id: chain_of_responsibility_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}chain[ -]of[ -]responsibilit(?:y|ies)\b
+    - id: chain_of_responsibility_nome
+      regex:
+      - \bchain[ -]of[ -]responsibilit(?:y|ies)\b
+    regras: []
+    nome_regex:
+    - \b(?:chain[ -]of[ -]responsibilit(?:y|ies))\b
+  command:
+    nome: Command
+    familia_gof: comportamental
+    nomes_completos:
+    - id: command_pattern
+      regex:
+      - \bcommands?{LISTA}{PAT}
+    - id: command_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}commands?\b
+    regras:
+    - id: command_apelido
+      forca: forte
+      regex:
+      - \b(?:actions?){PAT}
+      - \b(?:transactions?){PAT}
+      com_nome: \b(?:commands?)\b
+    - id: command_janela
+      forca: apoio
+      ancora:
+      - ^commands?$
+      contexto: \bpatterns?\b|\bgof\b
+    nome_regex:
+    - \b(?:commands?)\b
+    - \b(?:actions?)\b
+    - \b(?:transactions?)\b
+  interpreter:
+    nome: Interpreter
+    familia_gof: comportamental
+    nomes_completos:
+    - id: interpreter_pattern
+      regex:
+      - \binterpreters?{LISTA}{PAT}
+    - id: interpreter_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}interpreters?\b
+    regras:
+    - id: interpreter_janela
+      forca: apoio
+      ancora:
+      - ^interpreters?$
+      contexto: \bpatterns?\b|\bgof\b
+    nome_regex:
+    - \b(?:interpreters?)\b
+  iterator:
+    nome: Iterator
+    familia_gof: comportamental
+    nomes_completos:
+    - id: iterator_pattern
+      regex:
+      - \biterators?{LISTA}{PAT}
+    - id: iterator_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}iterators?\b
+    regras:
+    - id: iterator_apelido
+      forca: forte
+      regex:
+      - \b(?:cursor){PAT}
+      com_nome: \b(?:iterators?)\b
+    - id: iterator_janela
+      forca: apoio
+      ancora:
+      - ^iterators?$
+      contexto: \bpatterns?\b|\bgof\b
+    nome_regex:
+    - \b(?:iterators?)\b
+    - \b(?:cursor)\b
+  mediator:
+    nome: Mediator
+    familia_gof: comportamental
+    nomes_completos:
+    - id: mediator_pattern
+      regex:
+      - \bmediators?{LISTA}{PAT}
+    - id: mediator_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}mediators?\b
+    regras:
+    - id: mediator_janela
+      forca: apoio
+      ancora:
+      - ^mediators?$
+      contexto: \bpatterns?\b|\bgof\b
+    nome_regex:
+    - \b(?:mediators?)\b
+  memento:
+    nome: Memento
+    familia_gof: comportamental
+    nomes_completos:
+    - id: memento_pattern
+      regex:
+      - \bmementos?{LISTA}{PAT}
+    - id: memento_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}mementos?\b
+    regras:
+    - id: memento_apelido
+      forca: forte
+      regex:
+      - \b(?:token){PAT}
+      com_nome: \b(?:mementos?)\b
+    - id: memento_janela
+      forca: apoio
+      ancora:
+      - ^mementos?$
+      contexto: \bpatterns?\b|\bgof\b
+    nome_regex:
+    - \b(?:mementos?)\b
+    - \b(?:token)\b
+  observer:
+    nome: Observer
+    familia_gof: comportamental
+    nomes_completos:
+    - id: observer_pattern
+      regex:
+      - \bobservers?{LISTA}{PAT}
+    - id: observer_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}observers?\b
+    regras:
+    - id: observer_apelido
+      forca: forte
+      regex:
+      - \b(?:dependents){PAT}
+      - \b(?:publish(?:[ /-]|[ -]and[ -])?subscribe){PAT}
+      - \b(?:pub[ /-]?sub){PAT}
+      com_nome: \b(?:observers?)\b
+    - id: observer_janela
+      forca: apoio
+      ancora:
+      - ^observers?$
+      contexto: \bpatterns?\b|\bgof\b
+    nome_regex:
+    - \b(?:observers?)\b
+    - \b(?:dependents)\b
+    - \b(?:publish(?:[ /-]|[ -]and[ -])?subscribe)\b
+    - \b(?:pub[ /-]?sub)\b
+  state:
+    nome: State
+    familia_gof: comportamental
+    nomes_completos:
+    - id: state_pattern
+      regex:
+      - \bstates?{LISTA}{PAT}
+    - id: state_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}states?\b
+    regras:
+    - id: state_apelido
+      forca: forte
+      regex:
+      - \b(?:objects[ -]for[ -]states){PAT}
+      com_nome: \b(?:states?)\b
+    - id: state_janela
+      forca: apoio
+      ancora:
+      - ^states?$
+      contexto: \bpatterns?\b|\bgof\b
+    nome_regex:
+    - \b(?:states?)\b
+    - \b(?:objects[ -]for[ -]states)\b
+  strategy:
+    nome: Strategy
+    familia_gof: comportamental
+    nomes_completos:
+    - id: strategy_pattern
+      regex:
+      - \bstrateg(?:y|ies){LISTA}{PAT}
+    - id: strategy_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}strateg(?:y|ies)\b
+    regras:
+    - id: strategy_apelido
+      forca: forte
+      regex:
+      - \b(?:polic(?:y|ies)){PAT}
+      com_nome: \b(?:strateg(?:y|ies))\b
+    - id: strategy_janela
+      forca: apoio
+      ancora:
+      - ^strateg(?:y|ies)$
+      contexto: \bpatterns?\b|\bgof\b
+    nome_regex:
+    - \b(?:strateg(?:y|ies))\b
+    - \b(?:polic(?:y|ies))\b
+  template_method:
+    nome: Template Method
+    familia_gof: comportamental
+    nomes_completos:
+    - id: template_method_pattern
+      regex:
+      - \btemplate[ -]methods?{LISTA}{PAT}
+    - id: template_method_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}template[ -]methods?\b
+    - id: template_method_nome
+      regex:
+      - \btemplate[ -]methods?\b
+    regras: []
+    nome_regex:
+    - \b(?:template[ -]methods?)\b
+  visitor:
+    nome: Visitor
+    familia_gof: comportamental
+    nomes_completos:
+    - id: visitor_pattern
+      regex:
+      - \bvisitors?{LISTA}{PAT}
+    - id: visitor_rotulo
+      regex:
+      - \b(?:patterns?\s*(?:[:(]|such as\b|like\b)|(?:gof|gang[ -]of[ -]four(?:'s)?)\b(?:\s*[:(])?)\s*(?:the\s+)?{ANTES}visitors?\b
+    regras:
+    - id: visitor_janela
+      forca: apoio
+      ancora:
+      - ^visitors?$
+      contexto: \bpatterns?\b|\bgof\b
+    nome_regex:
+    - \b(?:visitors?)\b
+testes:
+- id: abstract_factory
+  casa: true
+  texto: We will use the Abstract Factory pattern here.
+- id: abstract_factory
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: builder
+  casa: true
+  texto: We will use the Builder pattern here.
+- id: builder
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: factory_method
+  casa: true
+  texto: We will use the Factory Method pattern here.
+- id: factory_method
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: prototype
+  casa: true
+  texto: We will use the Prototype pattern here.
+- id: prototype
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: singleton
+  casa: true
+  texto: We will use the Singleton pattern here.
+- id: singleton
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: adapter
+  casa: true
+  texto: We will use the Adapter pattern here.
+- id: adapter
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: bridge
+  casa: true
+  texto: We will use the Bridge pattern here.
+- id: bridge
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: composite
+  casa: true
+  texto: We will use the Composite pattern here.
+- id: composite
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: decorator
+  casa: true
+  texto: We will use the Decorator pattern here.
+- id: decorator
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: facade
+  casa: true
+  texto: We will use the Facade pattern here.
+- id: facade
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: flyweight
+  casa: true
+  texto: We will use the Flyweight pattern here.
+- id: flyweight
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: proxy
+  casa: true
+  texto: We will use the Proxy pattern here.
+- id: proxy
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: chain_of_responsibility
+  casa: true
+  texto: We will use the Chain Of Responsibility pattern here.
+- id: chain_of_responsibility
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: command
+  casa: true
+  texto: We will use the Command pattern here.
+- id: command
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: interpreter
+  casa: true
+  texto: We will use the Interpreter pattern here.
+- id: interpreter
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: iterator
+  casa: true
+  texto: We will use the Iterator pattern here.
+- id: iterator
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: mediator
+  casa: true
+  texto: We will use the Mediator pattern here.
+- id: mediator
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: memento
+  casa: true
+  texto: We will use the Memento pattern here.
+- id: memento
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: observer
+  casa: true
+  texto: We will use the Observer pattern here.
+- id: observer
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: state
+  casa: true
+  texto: We will use the State pattern here.
+- id: state
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: strategy
+  casa: true
+  texto: We will use the Strategy pattern here.
+- id: strategy
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: template_method
+  casa: true
+  texto: We will use the Template Method pattern here.
+- id: template_method
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: visitor
+  casa: true
+  texto: We will use the Visitor pattern here.
+- id: visitor
+  casa: false
+  texto: The system stores the user profile and shows it on the dashboard.
+- id: strategy
+  casa: true
+  texto: Strategy and Observer patterns are applied.
+- id: observer
+  casa: true
+  texto: Strategy and Observer patterns are applied.
+- id: command
+  casa: true
+  texto: 'Design patterns: Command, Mediator.'
+- id: strategy
+  casa: true
+  texto: Apply GoF Strategy for pricing.
+- id: adapter
+  casa: true
+  texto: patterns such as the adapter keep it testable.
+- id: singleton
+  casa: true
+  texto: The client is a singleton.
+- id: factory_method
+  casa: true
+  texto: A factory method creates the parser.
+- id: factory_method
+  casa: true
+  texto: It works as a virtual constructor.
+- id: state
+  casa: false
+  texto: State management uses Redux.
+- id: command
+  casa: false
+  texto: Run the command to build the image.
+- id: builder
+  casa: false
+  texto: Use the Docker builder stage.
+- id: proxy
+  casa: false
+  texto: Requests go through the HTTP reverse proxy.
+- id: strategy
+  casa: false
+  texto: Our testing strategy covers unit tests.
+- id: factory_method
+  casa: false
+  texto: A factory creates it.
+- id: command
+  casa: false
+  texto: Use command pattern matching to route input.
+- id: strategy
+  casa: false
+  texto: Add a retry policy to the client.
+- id: command_apelido
+  casa: true
+  texto: Each request follows the Action pattern (the Command pattern).
+- id: observer_apelido
+  casa: true
+  texto: A publish-subscribe pattern connects the modules (the Observer pattern).
+- id: observer_apelido
+  casa: true
+  texto: Use the pub/sub pattern for events (the Observer pattern).
+- id: strategy_apelido
+  casa: true
+  texto: The policy pattern selects the rule (the Strategy pattern).
+- id: proxy_apelido
+  casa: true
+  texto: A surrogate pattern defers loading (the Proxy pattern).
+- id: memento_apelido
+  casa: false
+  texto: The token pattern matching uses a regex.
+- id: strategy_apelido
+  casa: false
+  texto: RetryPolicy is configured per client.
+- id: state_janela
+  casa: true
+  texto: The state machine pattern handles each order.
+- id: state_janela
+  casa: false
+  texto: The state of each order is stored.
+- id: decorator
+  casa: true
+  texto: 'The system follows GoF: Decorator.'
+- id: singleton
+  casa: false
+  texto: getSingleton() returns it.
+- id: factory_method
+  casa: false
+  texto: The class has a FactoryMethod hook.
+- id: chain_of_responsibility
+  casa: false
+  texto: ChainOfResponsibilityHandler processes it.
+- id: template_method
+  casa: false
+  texto: See the TemplateMethod class.
+- id: strategy
+  casa: false
+  texto: Introduce PaymentStrategy to handle it.
+- id: facade_nome
+  casa: true
+  texto: Keep the service as a facade over the collaborators.
+- id: command
+  casa: true
+  texto: Observer and Command patterns are used.
+- id: command_apelido
+  casa: false
+  texto: Each request follows the Action pattern.
+- id: observer_apelido
+  casa: false
+  texto: A publish-subscribe pattern connects the modules.
+- id: observer_apelido
+  casa: false
+  texto: Use the pub/sub pattern for events.
+- id: strategy_apelido
+  casa: false
+  texto: The policy pattern selects the rule.
+- id: proxy_apelido
+  casa: false
+  texto: A surrogate pattern defers loading.
+exclusao:
+  janela_palavras: 8
+  antes: (?:\bno\b|\bnot\b|\bnever\b|\bwithout\b|n't\b|\bavoid(?:s|ed|ing)?\b|\binstead of\b|\brather than\b|\breplac(?:e|es|ed|ing)\b|\bremov(?:e|es|ed|ing|al of)\b|\breject(?:s|ed|ing)?\b|\bforbid(?:s|den)?\b|\bprohibit(?:s|ed)?\b|\bban(?:s|ned)?\b|\bdeprecat\w*|\beliminat\w*|\bdelet(?:e|es|ed|ing)\b|\bsupersed(?:e|es|ed|ing)\b|\brefus(?:e|es|ed|ing)\b|\bget(?:ting)?
+    rid of\b|\bdrop(?:s|ped|ping)?\b)(?:\s+(?:be\s+)?(?:use[sd]?|using|adopt\w*|introduc\w*|apply\w*|appli\w*|add\w*|creat\w*|rely(?:ing)? on))?
+  cancela: (?:[—–:]|\b(?:because|with|use|uses|using|adopt\w*|introduc\w*|via|into|to|by|but|is|are)\b)
+  depois: ^(?:[\s,:()\-]+(?:design\s+)?patterns?\b)?(?:\s+(?:guard|usage|instance|class|object)\b)?[\s,:()\-]*(?:(?:is|was|are|were|will be|has been|should be|must be)\s+)?(?:not\s+(?:to\s+be\s+)?(?:used|adopted|needed|required|allowed)|rejected|removed|avoided|replaced\s+(?:by|with)|superseded|orphaned|eliminated|deleted|deprecated|discarded|ruled
+    out|forbidden|prohibited|(?:is\s+)?an\s+anti-?pattern)\b
+  secoes: alternatives?\s+(?:considered|rejected)|rejected|anti-?patterns?|forbidden|prohibited
+  rotulo_alternativas: ^(?:(?:[-+]|\d+[.)])\s+)?_?(?:(?:other\s+|rejected\s+)?alternatives?(?:\s+(?:considered|rejected|evaluated))?|rejected(?:\s+(?:alternatives?|options?|approach(?:es)?))?)_?\s*(?:\([^)]*\))?\s*(?::|\s[—–]\s)
+  veredito: \brejected\s*(?:[—–:,]|because\b|since\b|as\b)
+  celula_rejeitada: ^(?:❌|✗|(?:rejected|not chosen|not selected|discarded)\b)
+  preterido: (?:^#+[^|]*\bover\b|\bwhy(?:\s+this)?\s+over\b)\s+(?:(?:a|an|the)\s+)?(?:[\w-]+\s+){0,2}$
+testes_exclusao:
+- grupo: singleton
+  exclui: true
+  texto: No Singletons or global state outside bootstrapping.
+- grupo: singleton
+  exclui: true
+  texto: Do not use the singleton pattern here.
+- grupo: singleton
+  exclui: true
+  texto: No global variables or singleton services keep state.
+- grupo: singleton
+  exclui: true
+  texto: We avoid singletons in the domain.
+- grupo: observer
+  exclui: true
+  texto: Replace the Observer pattern with direct calls.
+- grupo: observer
+  exclui: true
+  texto: The Observer pattern was rejected.
+- grupo: strategy
+  exclui: true
+  texto: Use plain functions instead of the Strategy pattern.
+- grupo: strategy
+  exclui: false
+  texto: Replace the if-chain with the Strategy pattern.
+- grupo: strategy
+  exclui: false
+  texto: We implement pricing with the Strategy pattern.
+- grupo: singleton
+  exclui: false
+  texto: The existing singleton is reused, with no wiring change.
+- grupo: adapter
+  exclui: false
+  texto: Without breaking callers, introduce the Adapter pattern.
+- grupo: singleton
+  exclui: false
+  texto: 'This is not optional: the client is a singleton.'
+- grupo: singleton
+  exclui: true
+  documento: '**Alternative considered**: a module singleton with init calls. Rejected because cleanup is manual.'
+- grupo: strategy
+  exclui: false
+  documento: '**Alternatives considered**:
+
+    - inline conditionals
+
+
+    We implement it with the Strategy pattern.
+
+    '
+- grupo: singleton
+  exclui: true
+  documento: '| Option | Notes | Verdict |
+
+    |---|---|---|
+
+    | Singleton agent | shared state | Rejected |
+
+    '
+- grupo: singleton
+  exclui: false
+  documento: '| Decision | Choice | Alternative | Why |
+
+    |---|---|---|---|
+
+    | Lifecycle | Singleton | per request | cheaper |
+
+    '
+- grupo: singleton
+  exclui: true
+  documento: '### Decision: Dependency Injection over Singleton
+
+    '
+- grupo: singleton
+  exclui: false
+  documento: '## Goals / Non-Goals
+
+    **Goals:**
+
+    - Consolidate state into two singleton services
+
+    '
+- grupo: singleton
+  exclui: true
+  documento: '- The singleton guard removed, each user creates its own.
+
+    '
+limitacoes_conhecidas:
+- id: facade_nome
+  casa: false
+  texto: Use the Laravel facades here.
+- id: singleton
+  casa: false
+  texto: It manages a singleton cluster resource.
+- id: singleton
+  casa: false
+  texto: Non-singleton widgets are allowed.
+- id: state
+  casa: false
+  texto: Unified empty state patterns for lists.
+- id: command
+  casa: false
+  texto: Document the CLI command patterns.
+- id: proxy
+  casa: false
+  texto: The backend proxy pattern avoids CORS.
+- grupo: observer
+  exclui: true
+  documento: '**Alternatives Considered**:
+
+    - **Observer Pattern**: Too heavyweight
+
+    '
+- grupo: singleton
+  exclui: true
+  documento: '| Decision | Choice | Alternative | Why |
+
+    |---|---|---|---|
+
+    | Lifecycle | per request | Singleton with reconnect | simpler |
+
+    '
+- grupo: singleton
+  exclui: true
+  documento: 'Repositories are injected as providers and MUST NOT use
+
+    singletons directly.
+
+    '

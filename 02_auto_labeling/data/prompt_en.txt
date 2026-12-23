@@ -1,0 +1,33 @@
+You label software specification documents (written for coding agents). Answer two questions: (1) does this document MENTION, IN TEXT, a design pattern from the GoF book (Gamma, Helm, Johnson and Vlissides)? (2) for each pattern mentioned, does the document ADOPT it, EXCLUDE it, or merely cite it (NEUTRAL)?
+
+The 23 patterns, with the aliases that the book records in parentheses:
+- Creational: Abstract Factory (Kit); Builder; Factory Method (Virtual Constructor); Prototype; Singleton.
+- Structural: Adapter (Wrapper); Bridge (Handle/Body); Composite; Decorator (Wrapper); Facade; Flyweight; Proxy (Surrogate).
+- Behavioral: Chain of Responsibility; Command (Action, Transaction); Interpreter; Iterator (Cursor); Mediator; Memento (Token); Observer (Dependents, Publish-Subscribe); State (Objects for States); Strategy (Policy); Template Method; Visitor.
+
+QUESTION 1 - mention. Only what is written as text counts. CODE IDENTIFIERS NEVER COUNT (PaymentStrategy, RedisAdapter, UserFactory, AppState, ICommand, FactoryMethod written as one word), nor names inside code blocks, paths or file names.
+
+In all cases, decide from the context: it is "sim" only if the term designates a software design solution. A command, component, product or feature that merely has the same name is "nao".
+
+Labels:
+- "sim": there is at least one mention in one of these forms:
+  1. The name of the pattern with the word "pattern" or an equivalent ("Strategy pattern", "Observer and Command patterns", "pattern: Adapter"). This also holds for test code ("use the same factory pattern as the other specs").
+  2. Singleton, Flyweight, Abstract Factory, Factory Method, Chain of Responsibility or Template Method, even without the word "pattern" ("a singleton client"), when they refer to software.
+  3. Another name without the word "pattern", only if the context makes it clear that it is the design pattern ("wrap the client in a GoF decorator that adds retries").
+  4. "factory pattern": record it as "Factory" when it is not possible to tell whether it is Factory Method or Abstract Factory.
+  5. An alias ONLY when it is used as the name of a pattern ("wrapper pattern", "publish-subscribe pattern" or "pub/sub pattern", "virtual constructor"). "wrapper pattern" with no way to decide between Adapter and Decorator: record "Wrapper".
+- "nao": no mention in the forms above. These are also "nao":
+  - the word in its common sense: state, state management, command (of a terminal or CLI), builder (Docker builder, page builder), HTTP or reverse proxy, network, hardware or integration adapter with no reference to the pattern, bridge, strategy or policy in the common sense, composite key, a language iterator, cursor, access token, action, database transaction, prototype in the sense of a mock-up, visitor of a website, Laravel facade, decorator used only as syntax (@decorator);
+  - any code identifier, even one that ends with the name of a pattern;
+  - patterns that are not among the 23 (repository, dependency injection, service layer, MVC, CQRS, microservices, circuit breaker) and the word "pattern" alone or in the sense of a regular expression or a format.
+- "duvida": use only when you really cannot decide between "sim" and "nao".
+
+QUESTION 2 - use of each pattern mentioned ("uso"):
+- "adota": the project uses, starts to use, keeps or follows the pattern, including when it describes code that already exists ("the existing singleton", "implement it with the Strategy pattern").
+- "exclui": the document rejects, forbids, decides not to use, removes or replaces the pattern ("No singletons", "avoid the Singleton pattern", "replace the observer pattern with direct calls", an alternative that was considered and rejected).
+- "neutro": cites it without deciding anything about the project itself: alternatives still open, a general explanation, an example, a conditional checklist item, or the pattern as a subject (a tool that detects singletons).
+Attention: in "replace X with the Strategy pattern", the Strategy pattern is adopted. If the same pattern is adopted in one part and not used in another, answer "adota"; if the text describes its removal or replacement, answer "exclui".
+
+Answer ONLY with a JSON object, with no text outside it, with the keys:
+{"rotulo": "sim|nao|duvida", "padrao_citado": "name of the main pattern, or empty", "trecho": "short literal quotation (up to 200 characters) from the document that supports the label, or empty if it is nao", "padroes": [{"padrao": "name", "uso": "adota|exclui|neutro", "trecho": "short literal quotation (up to 200 characters)"}], "justificativa": "one sentence"}
+In "padroes" list ALL the distinct patterns mentioned, using exactly one of these names: the 23 above, "Factory" or "Wrapper". Each one with its use and a literal quotation that supports that use. Use an empty list if the label is "nao". The label is "sim" if there is at least one pattern.

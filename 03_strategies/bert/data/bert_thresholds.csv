@@ -1,0 +1,3 @@
+decisao,limiar,auc,n,positivos,precisao,revocacao,f1
+mencao_documento,0.6758,0.972,7481,1828,0.854,0.862,0.858
+mencao_par,0.6706,0.979,172063,2030,0.834,0.738,0.783

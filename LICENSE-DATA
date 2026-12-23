@@ -1,0 +1,5 @@
+The labels, scores, dictionary and trained model weights (LoRA adapters) in this package are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/legalcode
+
+They derive from SpecMine v1.0 (CC BY 4.0, DOI 10.5281/zenodo.22102779). Each mined repository keeps its own license.
+The LoRA adapters need ModernBERT-base (Apache 2.0), which is not included.
